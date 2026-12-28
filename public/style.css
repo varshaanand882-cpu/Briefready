@@ -1,0 +1,243 @@
+
+/* ==============================
+   BRIEFREADY - MAIN STYLING
+   ============================== */
+
+/* 1. Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Body */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1020;
+    color: #f5f5ff;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* 3. Header */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #171436, #29145c);
+    border-bottom: 1px solid #49318b;
+}
+
+.header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #c4a5ff;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #c3bddb;
+    font-size: 15px;
+}
+
+/* 4. Main Container */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* 5. Input Section */
+.input-section {
+    background: #151b30;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #343052;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.input-section h2 {
+    color: #c4a5ff;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.input-section p {
+    color: #aaa9c5;
+    margin-bottom: 18px;
+}
+
+/* 6. Textareas */
+textarea {
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #424064;
+    background: #0e1426;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+textarea::placeholder {
+    color: #77758f;
+}
+
+textarea:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+/* 7. Button Group */
+.button-group {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+/* 8. Buttons */
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Generate Button */
+#makeBtn {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: white;
+}
+
+#makeBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(139, 92, 246, 0.4);
+}
+
+/* Sample Button */
+#sampleBtn {
+    background: #292342;
+    color: #d8c8ff;
+    border: 1px solid #7352a8;
+}
+
+#sampleBtn:hover {
+    background: #3a2d5c;
+}
+
+/* 9. Results Section */
+.results-section {
+    background: #151b30;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #343052;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Results Heading */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.section-heading h2 {
+    color: #c4a5ff;
+    font-size: 23px;
+}
+
+/* Copy Button */
+#copyBtn {
+    background: #27213f;
+    color: #d8c8ff;
+    border: 1px solid #8b5cf6;
+}
+
+#copyBtn:hover {
+    background: #493079;
+}
+
+/* 10. Individual Result Cards */
+.result-card {
+    background: #0e1426;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #343052;
+    margin-bottom: 18px;
+    transition: 0.3s ease;
+}
+
+.result-card:hover {
+    border-color: #8060c5;
+    transform: translateY(-2px);
+}
+
+.result-card h3 {
+    color: #bba0ff;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* 11. Status Message */
+#statusMessage {
+    margin-top: 18px;
+    text-align: center;
+    color: #a78bfa;
+    font-size: 14px;
+}
+
+/* 12. Footer */
+.footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #85839e;
+    background: #101529;
+    border-top: 1px solid #343052;
+    font-size: 13px;
+}
+
+/* 13. Responsive Design */
+@media (max-width: 600px) {
+
+    .header h1 {
+        font-size: 29px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .input-section,
+    .results-section {
+        padding: 20px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group button {
+        width: 100%;
+    }
+
+    #copyBtn {
+        width: 100%;
+    }
+}
