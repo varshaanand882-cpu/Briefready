@@ -1,58 +1,314 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BriefReady – Project Brief Generator</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady | AI Project Brief Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav>
-<strong>BriefReady</strong>
-<button data-page="home">Home</button><button data-page="analyze">Analyze request</button><button data-page="analysisPage">Requirement analysis</button><button data-page="briefPage">Brief</button><button data-page="questionsPage">Client questions</button><button data-page="checkPage">Checklist</button><button data-page="exportPage">Export</button>
-</nav>
-<main>
-<section class="page" id="home">
-  <h1>BriefReady</h1>
-  <p>Turn a vague client request into a clear project brief before you start building.</p>
-  <p>Paste the request, see what is confirmed, unclear or missing, then ask the client the right questions.</p>
-  <button data-page="analyze">Analyze a request</button>
-</section>
-<section class="page" id="analyze" hidden>
-  <h2>Analyze request</h2>
-  <label for="req">Client request</label>
-  <textarea id="req" rows="8" placeholder="Paste the client's message here"></textarea>
-  <button id="go">Analyze request</button>
-</section>
-<p id="status" role="status"></p>
-<div class="page" id="analysisPage" hidden>
-  <div class="stats">
-    <section><h2>Clarity score</h2><div id="ring"><span id="score">–</span></div></section>
-    <section class="Confirmed">Confirmed<b id="nC">–</b></section>
-    <section class="Unclear">Unclear<b id="nU">–</b></section>
-    <section class="Missing">Missing<b id="nM">–</b></section>
+
+  <!-- LOGIN PAGE -->
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="brand brand-login">
+        <span class="brand-icon">B</span>
+        <span>BriefReady</span>
+      </div>
+
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Sign in to your workspace</h1>
+      <p class="muted">Turn unclear ideas into clear project plans.</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" required>
+
+        <label for="loginPassword">Password</label>
+        <div class="password-wrap">
+          <input id="loginPassword" type="password" placeholder="Enter your password" required>
+          <button type="button" id="togglePassword" class="password-toggle">Show</button>
+        </div>
+
+        <p id="loginError" class="error-message" role="alert"></p>
+        <button type="submit" class="primary-btn full-btn">Sign in</button>
+      </form>
+
+      <p class="login-note">Demo login: enter any valid email and a password.</p>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+  <div id="app" class="app-layout" hidden>
+
+    <aside class="sidebar">
+      <a href="#" class="brand">
+        <span class="brand-icon">B</span>
+        <span>BriefReady</span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-page="dashboard">
+        <span>▦</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="analyze">
+        <span>✦</span> Analyze request
+      </button>
+      <button class="nav-item" data-page="analysis">
+        <span>◫</span> Requirement analysis
+      </button>
+      <button class="nav-item" data-page="brief">
+        <span>▤</span> Project brief
+      </button>
+      <button class="nav-item" data-page="questions">
+        <span>?</span> Client questions
+      </button>
+      <button class="nav-item" data-page="checklist">
+        <span>✓</span> Checklist
+      </button>
+      <button class="nav-item" data-page="export">
+        <span>⇩</span> Export
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="user-mini">
+          <div class="avatar" id="sidebarAvatar">U</div>
+          <div>
+            <strong id="sidebarName">User</strong>
+            <small>Workspace member</small>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2 id="pageHeading">Dashboard</h2>
+        </div>
+        <div class="topbar-right">
+          <span class="online-dot"></span>
+          <span id="topbarUser">User</span>
+          <div class="avatar small-avatar" id="topAvatar">U</div>
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- DASHBOARD -->
+        <section class="page active-page" id="dashboardPage">
+          <div class="welcome-panel">
+            <div>
+              <p class="eyebrow light-eyebrow">BRIEFREADY WORKSPACE</p>
+              <h1>Make every project<br>start with clarity.</h1>
+              <p>Transform vague client requests into structured, actionable project briefs.</p>
+              <button class="primary-btn light-button" data-go="analyze">+ Analyze a request</button>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="art-card">
+                <div class="art-line wide"></div>
+                <div class="art-line"></div>
+                <div class="art-check">✓</div>
+                <div class="art-line short"></div>
+                <div class="art-line"></div>
+              </div>
+              <div class="art-orbit"></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <h3>Workspace overview</h3>
+              <p class="muted">A quick look at your project activity.</p>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <article class="overview-card">
+              <div class="overview-icon purple-icon">▤</div>
+              <p>Total analyses</p>
+              <h2 id="totalAnalyses">0</h2>
+              <small>Requests analyzed in this session</small>
+            </article>
+            <article class="overview-card">
+              <div class="overview-icon green-icon">✓</div>
+              <p>Confirmed items</p>
+              <h2 id="totalConfirmed">0</h2>
+              <small>Requirements identified</small>
+            </article>
+            <article class="overview-card">
+              <div class="overview-icon orange-icon">?</div>
+              <p>Open questions</p>
+              <h2 id="totalQuestions">0</h2>
+              <small>Details needing clarification</small>
+            </article>
+          </div>
+
+          <div class="section-heading recent-heading">
+            <div>
+              <h3>Recent activity</h3>
+              <p class="muted">Your latest analyzed requests.</p>
+            </div>
+            <button class="text-btn" data-go="analyze">New analysis →</button>
+          </div>
+
+          <div class="recent-card" id="recentActivity">
+            <div class="empty-state">
+              <div class="empty-icon">▤</div>
+              <h3>No projects yet</h3>
+              <p>Your analyzed requests will appear here.</p>
+              <button class="secondary-btn" data-go="analyze">Start your first analysis</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALYZE -->
+        <section class="page" id="analyzePage">
+          <div class="page-intro">
+            <p class="eyebrow">GET STARTED</p>
+            <h1>Analyze a client request</h1>
+            <p class="muted">Paste the client's original message. BriefReady will help identify what is clear and what needs clarification.</p>
+          </div>
+
+          <div class="panel">
+            <label for="clientRequest">Client request</label>
+            <p class="field-hint">Paste the complete message or project description below.</p>
+            <textarea id="clientRequest" rows="10" placeholder="Example: I need a website for my business. It should look modern and allow customers to contact me..."></textarea>
+            <div class="input-footer">
+              <span id="charCount">0 characters</span>
+              <button id="analyzeBtn" class="primary-btn">✦ Analyze request</button>
+            </div>
+            <p id="analysisStatus" class="status-message" role="status"></p>
+          </div>
+        </section>
+
+        <!-- REQUIREMENT ANALYSIS -->
+        <section class="page" id="analysisPage">
+          <div class="page-intro">
+            <p class="eyebrow">ANALYSIS RESULTS</p>
+            <h1>Requirement analysis</h1>
+            <p class="muted">Understand what the client has specified and what still needs attention.</p>
+          </div>
+
+          <div class="result-stats">
+            <article class="result-card score-card">
+              <p>Clarity score</p>
+              <div class="score-value" id="clarityScore">—</div>
+              <small>Based on confirmed requirements</small>
+            </article>
+            <article class="result-card">
+              <p>Confirmed</p>
+              <h2 id="confirmedCount">0</h2>
+              <small>Clearly specified</small>
+            </article>
+            <article class="result-card">
+              <p>Unclear</p>
+              <h2 id="unclearCount">0</h2>
+              <small>Needs clarification</small>
+            </article>
+            <article class="result-card">
+              <p>Missing</p>
+              <h2 id="missingCount">0</h2>
+              <small>Not provided</small>
+            </article>
+          </div>
+
+          <div class="panel">
+            <h3>Original client request</h3>
+            <p id="originalRequest" class="original-text">Analyze a request to see the original message.</p>
+          </div>
+
+          <div class="three-column-grid">
+            <article class="requirement-box confirmed-box">
+              <h3>✓ Confirmed</h3>
+              <ul id="confirmedList"><li>Nothing available yet.</li></ul>
+            </article>
+            <article class="requirement-box unclear-box">
+              <h3>? Unclear</h3>
+              <ul id="unclearList"><li>Nothing available yet.</li></ul>
+            </article>
+            <article class="requirement-box missing-box">
+              <h3>＋ Missing</h3>
+              <ul id="missingList"><li>Nothing available yet.</li></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- BRIEF -->
+        <section class="page" id="briefPage">
+          <div class="page-intro">
+            <p class="eyebrow">PROJECT DOCUMENT</p>
+            <h1>Project brief</h1>
+            <p class="muted">Review and edit the structured project brief.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <h3>Generated brief</h3>
+              <span class="soft-badge">Editable</span>
+            </div>
+            <textarea id="projectBrief" rows="18" placeholder="Your generated project brief will appear here."></textarea>
+            <div class="button-row">
+              <button id="copyBriefBtn" class="secondary-btn">Copy brief</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUESTIONS -->
+        <section class="page" id="questionsPage">
+          <div class="page-intro">
+            <p class="eyebrow">CLIENT COMMUNICATION</p>
+            <h1>Client questions</h1>
+            <p class="muted">Questions to ask before starting the project.</p>
+          </div>
+          <div class="panel">
+            <h3>Questions to clarify</h3>
+            <ol id="clientQuestions" class="result-list">
+              <li>Analyze a request to generate client questions.</li>
+            </ol>
+            <button id="copyQuestionsBtn" class="secondary-btn">Copy questions</button>
+          </div>
+        </section>
+
+        <!-- CHECKLIST -->
+        <section class="page" id="checklistPage">
+          <div class="page-intro">
+            <p class="eyebrow">PROJECT PREPARATION</p>
+            <h1>Project checklist</h1>
+            <p class="muted">Track the information that needs to be confirmed before development.</p>
+          </div>
+          <div class="panel">
+            <h3>Preparation tasks</h3>
+            <div id="projectChecklist" class="checklist">
+              <p class="muted">Analyze a request to generate your checklist.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPORT -->
+        <section class="page" id="exportPage">
+          <div class="page-intro">
+            <p class="eyebrow">DOWNLOAD</p>
+            <h1>Export your results</h1>
+            <p class="muted">Save your project brief and analysis for future reference.</p>
+          </div>
+          <div class="panel export-panel">
+            <div class="export-icon">⇩</div>
+            <h3>Download project report</h3>
+            <p class="muted">Export your brief, requirement analysis, client questions and checklist as a text file.</p>
+            <button id="downloadBtn" class="primary-btn">Download report (.txt)</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
   </div>
-  <p>Clarity score is the share of confirmed items among all confirmed, unclear and missing items.</p>
-  <div class="cols">
-    <section><h2>Original request</h2><div id="original">Analyze a request first.</div></section>
-    <section id="analysis"></section>
-  </div>
-</div>
-<section class="page" id="briefPage" hidden>
-  <h2>Project brief</h2>
-  <textarea id="brief" readonly></textarea>
-  <button id="edit">Edit</button><button id="copy">Copy</button>
-</section>
-<section class="page" id="questionsPage" hidden><div id="questions">Analyze a request first.</div></section>
-<section class="page" id="checkPage" hidden><div id="checklist">Analyze a request first.</div></section>
-<section class="page" id="exportPage" hidden>
-  <h2>Export</h2>
-  <p>Download the brief, questions and checklist as a text file.</p>
-  <button id="export">Download .txt</button>
-</section>
-</main>
-<script src="script.js"></script>
-<script src="extra.js"></script>
+
+  <script src="script.js"></script>
 </body>
 </html>
