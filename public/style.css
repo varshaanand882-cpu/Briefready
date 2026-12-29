@@ -163,6 +163,25 @@ textarea:focus-visible {
   .button-group button,
   #copyBtn { width: 100%; }
 }
+/* ===== Visual upgrade ===== */
+.header { background: linear-gradient(135deg, #0a4b56, #13808f); }
+
+.input-section, .results-section {
+  box-shadow: 0 8px 24px rgba(15, 60, 75, 0.10);
+  border-top: 5px solid var(--accent);
+}
+
+.result-card {
+  padding: 14px;
+  border-radius: 8px;
+  border-left: 5px solid var(--c, var(--accent));
+  background: #f8fafb;
+}
+.result-card:nth-of-type(2) { --c: #2e8b57; } /* Confirmed */
+.result-card:nth-of-type(3) { --c: #d98c1f; } /* Unclear */
+.result-card:nth-of-type(4) { --c: #c4483e; } /* Missing */
+.result-card:nth-of-type(5) { --c: #3b6fc4; } /* Checklist */
+.result-card:nth-of-type(6) { --c: #7a55b0; } /* Questions */
 
 
 
