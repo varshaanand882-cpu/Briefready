@@ -1,41 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BriefReady | Turn vague ideas into clear project briefs</title>
+
+  <title>BriefReady | Turn Vague Ideas Into Clear Project Briefs</title>
+
   <link rel="stylesheet" href="style.css">
+
   <style>
-    /* Extras for the navbar and hero in the reference image */
-    .nav, .hero { max-width: 1140px; margin: 0 auto; }
-    .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px; border-bottom: 1px solid #ffffff1f; }
-    .nav a { margin: 0 14px; color: #a9a6c2; text-decoration: none; font-size: 14px; }
-    .badge { padding: 6px 14px; font-size: 12px; border: 1px solid #7c4dff; border-radius: 20px; }
-    .header.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; text-align: left; }
-    .hero > div { flex: 1 1 380px; }
-    .hero h1 { line-height: 1.15; }
-    .preview { padding: 40px; background: #ffffff08; border: 1px solid #ffffff1f; border-radius: 14px; }
-    .paper { max-width: 200px; margin: 0 auto; padding: 16px 20px; color: #1e1b3a; background: #ece9fb; border-radius: 10px; transform: rotate(5deg); box-shadow: 0 0 40px #7c4dff88; }
-    .paper span { display: block; }
+    .nav, .hero {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 24px;
+      border-bottom: 1px solid #ffffff1f;
+    }
+
+    .nav a {
+      margin: 0 14px;
+      color: #a9a6c2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      font-size: 12px;
+      border: 1px solid #7c4dff;
+      border-radius: 20px;
+    }
+
+    .header.hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      text-align: left;
+    }
+
+    .hero > div {
+      flex: 1 1 380px;
+    }
+
+    .hero h1 {
+      line-height: 1.15;
+    }
+
+    .preview {
+      padding: 40px;
+      background: #ffffff08;
+      border: 1px solid #ffffff1f;
+      border-radius: 14px;
+    }
+
+    .paper {
+      max-width: 200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      color: #1e1b3a;
+      background: #ece9fb;
+      border-radius: 10px;
+      transform: rotate(5deg);
+      box-shadow: 0 0 40px #7c4dff88;
+    }
+
+    .paper span {
+      display: block;
+    }
   </style>
 </head>
+
 <body>
 
+  <!-- Navigation -->
   <nav class="nav">
     <strong>📄 BriefReady</strong>
+
     <div>
       <a href="#home">Home</a>
       <a href="#how">How It Works</a>
       <a href="#features">Features</a>
     </div>
+
     <span class="badge">AI Powered</span>
   </nav>
 
+  <!-- Hero Section -->
   <header class="header hero" id="home">
+
     <div>
-      <h1>Turn Vague Ideas<br>Into Clear Project Briefs.</h1>
-      <p>BriefReady uses AI to turn vague client requests into structured, actionable project briefs you can work with.</p>
+      <h1>
+        Turn Vague Ideas<br>
+        Into Clear Project Briefs.
+      </h1>
+
+      <p>
+        BriefReady uses AI to turn vague client requests
+        into structured, actionable project briefs you
+        can work with.
+      </p>
     </div>
+
     <div class="preview" aria-hidden="true">
       <div class="paper">
         <strong>Project Brief ✨</strong>
@@ -45,60 +120,140 @@
         <span>✅ Deliverables</span>
       </div>
     </div>
+
   </header>
 
   <main class="container">
+
+    <!-- Client Request Section -->
     <section class="input-section" id="how">
+
       <h2>Paste Your Project Request</h2>
-      <textarea id="requestInput" rows="4" maxlength="2000" placeholder="Describe what your client wants..." aria-label="Project request"></textarea>
-      <p><span id="charCount">0</span> / 2000</p>
+
+      <textarea
+        id="request"
+        rows="4"
+        maxlength="2000"
+        placeholder="Describe what your client wants..."
+        aria-label="Project request">
+      </textarea>
+
+      <p>
+        <span id="charCount">0</span> / 2000
+      </p>
+
       <div class="button-group">
-        <button type="button" id="clearBtn">Clear</button>
-        <button type="button" id="makeBtn">Generate Project Brief ⚡</button>
+
+        <button type="button" id="clearBtn">
+          Clear
+        </button>
+
+        <button type="button" id="sampleBtn">
+          Try Sample
+        </button>
+
+        <button type="button" id="makeBtn">
+          Generate Project Brief ⚡
+        </button>
+
       </div>
+
       <p id="statusMessage" role="status"></p>
+
     </section>
 
+    <!-- Generated Brief Section -->
     <section class="results-section" id="features">
+
       <div class="section-heading">
+
         <h2>Your Project Brief</h2>
-        <button type="button" id="copyBtn">Copy Brief</button>
+
+        <button type="button" id="copyBtn">
+          Copy Brief
+        </button>
+
       </div>
 
       <div class="result-card">
         <h3>Confirmed Requirements</h3>
-        <textarea id="confirmed" placeholder="Key requirements your client has clearly stated." aria-label="Confirmed requirements"></textarea>
+
+        <textarea
+          id="confirmed"
+          placeholder="Key requirements your client has clearly stated."
+          rows="3"
+          aria-label="Confirmed requirements"></textarea>
       </div>
 
       <div class="result-card">
         <h3>Unclear Wording</h3>
-        <textarea id="unclear" placeholder="Phrases that could be interpreted in multiple ways." aria-label="Unclear wording"></textarea>
+
+        <textarea
+          id="unclear"
+          placeholder="Phrases that could be interpreted in multiple ways."
+          rows="3"
+          aria-label="Unclear wording"></textarea>
       </div>
 
       <div class="result-card">
         <h3>Missing Decisions</h3>
-        <textarea id="missing" placeholder="Decisions or details that are missing or ambiguous." aria-label="Missing decisions"></textarea>
+
+        <textarea
+          id="missing"
+          placeholder="Decisions or details that are missing or ambiguous."
+          rows="3"
+          aria-label="Missing decisions"></textarea>
       </div>
 
       <div class="result-card">
         <h3>Deliverables Checklist</h3>
-        <textarea id="deliverables" placeholder="Actionable checklist to track work and deliverables." aria-label="Deliverables checklist"></textarea>
+
+        <textarea
+          id="checklist"
+          placeholder="Actionable checklist to track work and deliverables."
+          rows="3"
+          aria-label="Deliverables checklist"></textarea>
       </div>
 
       <div class="result-card">
         <h3>Questions to Ask Your Client</h3>
-        <textarea id="questions" placeholder="Follow-up questions to clear up the gaps." aria-label="Questions to ask your client"></textarea>
+
+        <textarea
+          id="questions"
+          placeholder="Follow-up questions to clear up the gaps."
+          rows="3"
+          aria-label="Questions to ask your client"></textarea>
       </div>
+
     </section>
+
   </main>
 
-  <footer class="footer">BriefReady. AI-generated briefs may contain mistakes, so check them with your client.</footer>
+  <!-- Footer -->
+  <footer class="footer">
+    BriefReady. AI-generated briefs may contain mistakes,
+    so check them with your client.
+  </footer>
 
+  <!-- Character Counter and Clear Button -->
   <script>
-    const input = document.getElementById("requestInput");
+    const input = document.getElementById("request");
     const count = document.getElementById("charCount");
-    input.addEventListener("input", () => count.textContent = input.value.length);
+    const clearBtn = document.getElementById("clearBtn");
+
+    input.addEventListener("input", function () {
+      count.textContent = input.value.length;
+    });
+
+    clearBtn.addEventListener("click", function () {
+      input.value = "";
+      count.textContent = "0";
+      input.focus();
+    });
   </script>
+
+  <!-- Existing JavaScript -->
   <script src="script.js"></script>
+
 </body>
 </html>
