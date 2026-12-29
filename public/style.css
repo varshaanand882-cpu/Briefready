@@ -1,243 +1,168 @@
+/* ========== BASE ========== */
+*, *::before, *::after { box-sizing: border-box; }
 
-/* ==============================
-   BRIEFREADY - MAIN STYLING
-   ============================== */
-
-/* 1. Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --text: #17252f;
+  --muted: #566873;
+  --line: #ccd8df;
+  --accent: #0f6674;
+  --accent-dark: #0a4b56;
 }
 
-/* 2. Body */
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #0b1020;
-    color: #f5f5ff;
-    min-height: 100vh;
-    line-height: 1.6;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
 }
 
-/* 3. Header */
+h1, h2, h3, p { margin-top: 0; }
+
+/* ========== HEADER & FOOTER ========== */
 .header {
-    text-align: center;
-    padding: 40px 20px;
-    background: linear-gradient(135deg, #171436, #29145c);
-    border-bottom: 1px solid #49318b;
+  padding: 28px 20px;
+  text-align: center;
+  color: #fff;
+  background: var(--accent-dark);
 }
 
-.header h1 {
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #c4a5ff;
-    margin-bottom: 8px;
-}
+.header h1 { margin-bottom: 4px; font-size: 36px; }
+.header p { margin-bottom: 0; }
 
-.header p {
-    color: #c3bddb;
-    font-size: 15px;
-}
-
-/* 4. Main Container */
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 40px auto;
-}
-
-/* 5. Input Section */
-.input-section {
-    background: #151b30;
-    padding: 30px;
-    border-radius: 16px;
-    border: 1px solid #343052;
-    margin-bottom: 35px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-}
-
-.input-section h2 {
-    color: #c4a5ff;
-    font-size: 23px;
-    margin-bottom: 8px;
-}
-
-.input-section p {
-    color: #aaa9c5;
-    margin-bottom: 18px;
-}
-
-/* 6. Textareas */
-textarea {
-    width: 100%;
-    padding: 16px;
-    border-radius: 10px;
-    border: 1px solid #424064;
-    background: #0e1426;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 15px;
-    resize: vertical;
-    outline: none;
-    transition: 0.3s ease;
-}
-
-textarea::placeholder {
-    color: #77758f;
-}
-
-textarea:focus {
-    border-color: #a78bfa;
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
-}
-
-/* 7. Button Group */
-.button-group {
-    display: flex;
-    gap: 14px;
-    margin-top: 18px;
-    flex-wrap: wrap;
-}
-
-/* 8. Buttons */
-button {
-    padding: 12px 22px;
-    border: none;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-/* Generate Button */
-#makeBtn {
-    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-    color: white;
-}
-
-#makeBtn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 18px rgba(139, 92, 246, 0.4);
-}
-
-/* Sample Button */
-#sampleBtn {
-    background: #292342;
-    color: #d8c8ff;
-    border: 1px solid #7352a8;
-}
-
-#sampleBtn:hover {
-    background: #3a2d5c;
-}
-
-/* 9. Results Section */
-.results-section {
-    background: #151b30;
-    padding: 30px;
-    border-radius: 16px;
-    border: 1px solid #343052;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-}
-
-/* Results Heading */
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
-    flex-wrap: wrap;
-}
-
-.section-heading h2 {
-    color: #c4a5ff;
-    font-size: 23px;
-}
-
-/* Copy Button */
-#copyBtn {
-    background: #27213f;
-    color: #d8c8ff;
-    border: 1px solid #8b5cf6;
-}
-
-#copyBtn:hover {
-    background: #493079;
-}
-
-/* 10. Individual Result Cards */
-.result-card {
-    background: #0e1426;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #343052;
-    margin-bottom: 18px;
-    transition: 0.3s ease;
-}
-
-.result-card:hover {
-    border-color: #8060c5;
-    transform: translateY(-2px);
-}
-
-.result-card h3 {
-    color: #bba0ff;
-    font-size: 17px;
-    margin-bottom: 12px;
-}
-
-/* 11. Status Message */
-#statusMessage {
-    margin-top: 18px;
-    text-align: center;
-    color: #a78bfa;
-    font-size: 14px;
-}
-
-/* 12. Footer */
 .footer {
-    text-align: center;
-    padding: 25px 15px;
-    color: #85839e;
-    background: #101529;
-    border-top: 1px solid #343052;
-    font-size: 13px;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
 }
 
-/* 13. Responsive Design */
-@media (max-width: 600px) {
+.footer p { margin: 0; }
 
-    .header h1 {
-        font-size: 29px;
-    }
-
-    .container {
-        width: 94%;
-        margin: 22px auto;
-    }
-
-    .input-section,
-    .results-section {
-        padding: 20px;
-    }
-
-    .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .button-group {
-        flex-direction: column;
-    }
-
-    .button-group button {
-        width: 100%;
-    }
-
-    #copyBtn {
-        width: 100%;
-    }
+/* ========== LAPTOP LAYOUT ========== */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px;
+  align-items: start;
 }
+
+.input-section,
+.results-section {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.input-section {
+  position: sticky;
+  top: 16px;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 { margin: 0; }
+
+.result-card { margin-bottom: 18px; }
+.result-card:last-child { margin-bottom: 0; }
+.result-card h3 { margin-bottom: 6px; font-size: 16px; }
+
+/* ========== FIELDS & BUTTONS ========== */
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+button {
+  min-height: 44px;
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--accent-dark); }
+
+#sampleBtn,
+#copyBtn {
+  color: var(--accent-dark);
+  background: transparent;
+}
+
+#sampleBtn:hover,
+#copyBtn:hover { background: #e3eff1; }
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #e09b2d;
+  outline-offset: 2px;
+}
+
+#statusMessage {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ========== TABLET & MOBILE ========== */
+@media screen and (max-width: 800px) {
+  .container { grid-template-columns: minmax(0, 1fr); }
+  .input-section { position: static; }
+}
+
+@media screen and (max-width: 600px) {
+  .header { padding: 20px 16px; }
+  .header h1 { font-size: 26px; }
+  h2 { font-size: 20px; }
+
+  .container { padding: 16px; gap: 16px; }
+
+  .input-section,
+  .results-section { padding: 16px; }
+
+  .button-group { flex-direction: column; }
+
+  .button-group button,
+  #copyBtn { width: 100%; }
+}
+
+
+
