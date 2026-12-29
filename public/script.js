@@ -1,3 +1,4 @@
+
 const requestBox = document.getElementById("request");
 const makeBtn = document.getElementById("makeBtn");
 const sampleBtn = document.getElementById("sampleBtn");
@@ -32,6 +33,8 @@ makeBtn.addEventListener("click", function () {
 sampleBtn.addEventListener("click", function () {
     requestBox.value =
         "I need a website for my bakery with online orders and a contact page.";
+
+    requestBox.dispatchEvent(new Event("input"));
 });
 
 copyBtn.addEventListener("click", async function () {
@@ -55,3 +58,14 @@ copyBtn.addEventListener("click", async function () {
         alert("Copy failed. Please try again.");
     }
 });
+
+// Clear button functionality
+const clearBtn = document.getElementById("clearBtn");
+const charCount = document.getElementById("charCount");
+
+clearBtn.addEventListener("click", function () {
+    requestBox.value = "";
+    charCount.textContent = "0";
+    alert("Request cleared!");
+});
+
