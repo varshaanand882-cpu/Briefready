@@ -5,29 +5,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BriefReady – Project Brief Generator</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
-<style>
-:root{color-scheme:light;--bg:#f1f0fb;--card:#fff;--ink:#1e1b3a;--line:#dcd9f0;--accent:#5b3fe0;--on:#fff;--side:#241a55;--ok:#0f766e;--warn:#9a5b00;--bad:#be2456}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121024;--card:#1d1a36;--ink:#eceaff;--line:#38335e;--accent:#a996ff;--on:#17122f;--side:#0c0a1a;--ok:#5eead4;--warn:#fbbf5c;--bad:#ff8fb1}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
-nav{background:var(--side);padding:16px;display:flex;flex-wrap:wrap;gap:6px}
-nav strong{color:#fff;font-size:1.4rem;width:100%}
-button{font:inherit;font-weight:600;background:var(--accent);color:var(--on);border:0;border-radius:10px;padding:10px 18px;margin:8px 8px 0 0;cursor:pointer}
-button:hover{filter:brightness(1.1)}button:disabled{opacity:.5}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-nav button{background:none;color:#d8d3f5;margin:0;text-align:left}
-nav button.active{background:#5b3fe0;color:#fff}
-main{padding:20px;max-width:1100px;width:100%;margin:auto;min-width:0}
-@media(min-width:800px){body{display:grid;grid-template-columns:240px 1fr;min-height:100vh}nav{flex-direction:column;flex-wrap:nowrap}}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;min-width:0;overflow-wrap:anywhere}
-#home{background:linear-gradient(135deg,#3b22a8,#7a3fd1);color:#fff;border:0;padding:48px 32px}
-#home h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:0 0 12px}
-#home button{background:#fff;color:#3b22a8}
-.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
-.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.stats section{border-top:5px solid currentColor}
-.stats b{display:block;font-size:2.4rem;line-height:1.2}
-#ring{--p:0;width:130px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
-#score{background:var(--card);width:100px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;font-weight:700}
-textarea,input{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
-h2{font-size:1.15rem;margin-top:0}li{margin-bottom:6px}
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<strong>BriefReady</strong>
+<button data-page="home">Home</button><button data-page="analyze">Analyze request</button><button data-page="analysisPage">Requirement analysis</button><button data-page="briefPage">Brief</button><button data-page="questionsPage">Client questions</button><button data-page="checkPage">Checklist</button><button data-page="exportPage">Export</button>
+</nav>
+<main>
+<section class="page" id="home">
+  <h1>BriefReady</h1>
+  <p>Turn a vague client request into a clear project brief before you start building.</p>
+  <p>Paste the request, see what is confirmed, unclear or missing, then ask the client the right questions.</p>
+  <button data-page="analyze">Analyze a request</button>
+</section>
+<section class="page" id="analyze" hidden>
+  <h2>Analyze request</h2>
+  <label for="req">Client request</label>
+  <textarea id="req" rows="8" placeholder="Paste the client's message here"></textarea>
+  <button id="go">Analyze request</button>
+</section>
+<p id="status" role="status"></p>
+<div class="page" id="analysisPage" hidden>
+  <div class="stats">
+    <section><h2>Clarity score</h2><div id="ring"><span id="score">–</span></div></section>
+    <section class="Confirmed">Confirmed<b id="nC">–</b></section>
+    <section class="Unclear">Unclear<b id="nU">–</b></section>
+    <section class="Missing">Missing<b id="nM">–</b></section>
+  </div>
+  <p>Clarity score is the share of confirmed items among all confirmed, unclear and missing items.</p>
+  <div class="cols">
+    <section><h2>Original request</h2><div id="original">Analyze a request first.</div></section>
+    <section id="analysis"></section>
+  </div>
+</div>
+<section class="page" id="briefPage" hidden>
+  <h2>Project brief</h2>
+  <textarea id="brief" readonly></textarea>
+  <button id="edit">Edit</button><button id="copy">Copy</button>
+</section>
+<section class="page" id="questionsPage" hidden><div id="questions">Analyze a request first.</div></section>
+<section class="page" id="checkPage" hidden><div id="checklist">Analyze a request first.</div></section>
+<section class="page" id="exportPage" hidden>
+  <h2>Export</h2>
+  <p>Download the brief, questions and checklist as a text file.</p>
+  <button id="export">Download .txt</button>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
