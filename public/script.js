@@ -1,35 +1,68 @@
-
 const requestBox = document.getElementById("request");
 const makeBtn = document.getElementById("makeBtn");
 const sampleBtn = document.getElementById("sampleBtn");
 const copyBtn = document.getElementById("copyBtn");
+const clearBtn = document.getElementById("clearBtn");
+const charCount = document.getElementById("charCount");
 
-makeBtn.addEventListener("click", function () {
-    const request = requestBox.value.trim();
+// Generate Brief - Backend API Connection
+makeBtn.addEventListener("click", async function () {
+    const userInput = requestBox.value.trim();
 
-    if (request === "") {
+    if (userInput === "") {
         alert("Please enter a client request first.");
         return;
     }
 
-    document.getElementById("confirmed").value =
-        "The client wants a website.";
+    try {
+        makeBtn.disabled = true;
+        makeBtn.textContent = "Generating...";
 
-    document.getElementById("unclear").value =
-        "The website design and features are not fully specified.";
+        const response = await fetch("/api/generate-brief", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                clientRequest: userInput
+            })
+        });
 
-    document.getElementById("missing").value =
-        "Budget, deadline and preferred design.";
+        const result = await response.json();
 
-    document.getElementById("checklist").value =
-        "1. Create website\n2. Add required pages\n3. Confirm design";
+        if (!response.ok) {
+            throw new Error(result.message || "Failed to generate brief.");
+        }
 
-    document.getElementById("questions").value =
-        "1. What is your budget?\n2. What is your deadline?\n3. Which pages do you need?";
+        const brief = result.brief;
 
-    alert("Sample brief generated!");
+        document.getElementById("confirmed").value =
+            brief.confirmedInformation.join("\n");
+
+        document.getElementById("unclear").value =
+            brief.unclearInformation.join("\n");
+
+        document.getElementById("missing").value =
+            brief.missingInformation.join("\n");
+
+        document.getElementById("checklist").value =
+            brief.projectChecklist.join("\n");
+
+        document.getElementById("questions").value =
+            brief.questionsForClient.join("\n");
+
+        alert("Brief generated successfully!");
+
+    } catch (error) {
+        alert("Unable to generate brief: " + error.message);
+
+    } finally {
+        makeBtn.disabled = false;
+        makeBtn.textContent = "Generate Brief";
+    }
 });
 
+// Try Sample
 sampleBtn.addEventListener("click", function () {
     requestBox.value =
         "I need a website for my bakery with online orders and a contact page.";
@@ -37,6 +70,7 @@ sampleBtn.addEventListener("click", function () {
     requestBox.dispatchEvent(new Event("input"));
 });
 
+// Copy Brief
 copyBtn.addEventListener("click", async function () {
     const brief = [
         "CONFIRMED REQUIREMENTS",
@@ -59,13 +93,20 @@ copyBtn.addEventListener("click", async function () {
     }
 });
 
-// Clear button functionality
-const clearBtn = document.getElementById("clearBtn");
-const charCount = document.getElementById("charCount");
-
+// Clear Request
 clearBtn.addEventListener("click", function () {
     requestBox.value = "";
     charCount.textContent = "0";
+
+    document.getElementById("confirmed").value = "";
+    document.getElementById("unclear").value = "";
+    document.getElementById("missing").value = "";
+    document.getElementById("checklist").value = "";
+    document.getElementById("questions").value = "";
+
     alert("Request cleared!");
 });
 
+
+   
+   
