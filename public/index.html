@@ -105,9 +105,9 @@
       </h1>
 
       <p>
-        BriefReady uses AI to turn vague client requests
-        into structured, actionable project briefs you
-        can work with.
+        BriefReady helps turn vague client requests
+        into structured, actionable project briefs
+        you can work with.
       </p>
     </div>
 
@@ -135,8 +135,7 @@
         rows="4"
         maxlength="2000"
         placeholder="Describe what your client wants..."
-        aria-label="Project request">
-      </textarea>
+        aria-label="Project request"></textarea>
 
       <p>
         <span id="charCount">0</span> / 2000
@@ -231,29 +230,13 @@
 
   <!-- Footer -->
   <footer class="footer">
-    BriefReady. AI-generated briefs may contain mistakes,
+    BriefReady. Generated briefs may contain mistakes,
     so check them with your client.
   </footer>
 
-  <!-- Character Counter and Clear Button -->
-  <script>
-    const input = document.getElementById("request");
-    const count = document.getElementById("charCount");
-    const clearBtn = document.getElementById("clearBtn");
-
-    input.addEventListener("input", function () {
-      count.textContent = input.value.length;
-    });
-
-    clearBtn.addEventListener("click", function () {
-      input.value = "";
-      count.textContent = "0";
-      input.focus();
-    });
-  </script>
-
-  <!-- Existing JavaScript -->
+  <!-- External JavaScript -->
   <script src="script.js"></script>
 
 </body>
 </html>
+
