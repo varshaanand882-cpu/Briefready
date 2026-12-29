@@ -119,6 +119,7 @@ $("copy").onclick = async () => {
 };
 let ready = false, questionText = "";
 function openPage(id){
+  $("status").textContent = "";
   document.querySelectorAll(".page").forEach(p => p.hidden = p.id !== id);
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.page === id));
 }
