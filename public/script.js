@@ -2,7 +2,7 @@
 /* =====================================
    BRIEFREADY - FRONTEND JAVASCRIPT
 ===================================== */
-
+const API_URL = "https://onrender.com";
 const API_URL = "/api/analyze";
 
 let currentUser = "";
