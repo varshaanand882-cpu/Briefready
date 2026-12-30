@@ -2,13 +2,25 @@
 /* =====================================
    BRIEFREADY - FRONTEND JAVASCRIPT
 ===================================== */
-const API_URL = "https://onrender.com";
-const API_URL = "/api/analyze";
+
+// IMPORTANT:
+// Replace this with your actual Render backend URL.
+const API_URL = "https://YOUR-BACKEND-NAME.onrender.com/api/analyze";
 
 let currentUser = "";
 let latestResult = null;
 let latestRequest = "";
+
+// Restore previous analysis history
 let analysisHistory = [];
+
+try {
+  analysisHistory = JSON.parse(
+    localStorage.getItem("briefready_history") || "[]"
+  );
+} catch {
+  analysisHistory = [];
+}
 
 /* ELEMENT HELPER */
 
@@ -26,8 +38,10 @@ function showApp(userEmail) {
 
   $("sidebarName").textContent = displayName;
   $("topbarUser").textContent = displayName;
-  $("sidebarAvatar").textContent = displayName.charAt(0).toUpperCase();
-  $("topAvatar").textContent = displayName.charAt(0).toUpperCase();
+  $("sidebarAvatar").textContent =
+    displayName.charAt(0).toUpperCase();
+  $("topAvatar").textContent =
+    displayName.charAt(0).toUpperCase();
 
   showPage("dashboard");
   updateDashboard();
@@ -40,23 +54,25 @@ $("loginForm").addEventListener("submit", (event) => {
   const password = $("loginPassword").value;
 
   if (!email || !password) {
-    $("loginError").textContent = "Please enter your email and password.";
+    $("loginError").textContent =
+      "Please enter your email and password.";
     return;
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    $("loginError").textContent = "Enter a valid email address.";
+    $("loginError").textContent =
+      "Enter a valid email address.";
     return;
   }
 
-  // Demo login only. This does not verify credentials.
+  // Demo login only
   localStorage.setItem("briefready_demo_user", email);
   $("loginError").textContent = "";
 
   showApp(email);
 });
 
-/* SHOW / HIDE PASSWORD */
+/* PASSWORD VISIBILITY */
 
 $("togglePassword").addEventListener("click", () => {
   const passwordInput = $("loginPassword");
@@ -64,7 +80,9 @@ $("togglePassword").addEventListener("click", () => {
   const isPassword = passwordInput.type === "password";
 
   passwordInput.type = isPassword ? "text" : "password";
-  $("togglePassword").textContent = isPassword ? "Hide" : "Show";
+
+  $("togglePassword").textContent =
+    isPassword ? "Hide" : "Show";
 });
 
 /* LOGOUT */
@@ -108,7 +126,9 @@ function showPage(pageName) {
   if (!page) return;
 
   page.classList.add("active-page");
-  $("pageHeading").textContent = pageNames[pageName] || "Dashboard";
+
+  $("pageHeading").textContent =
+    pageNames[pageName] || "Dashboard";
 
   const activeButton = document.querySelector(
     `.nav-item[data-page="${pageName}"]`
@@ -134,20 +154,25 @@ document.querySelectorAll("[data-go]").forEach((button) => {
 /* CHARACTER COUNTER */
 
 $("clientRequest").addEventListener("input", () => {
-  const count = $("clientRequest").value.length;
-  $("charCount").textContent = `${count} characters`;
+  $("charCount").textContent =
+    `${$("clientRequest").value.length} characters`;
 });
 
-/* SAFE DATA HELPERS */
+/* DATA HELPERS */
 
 function getArray(value) {
   if (Array.isArray(value)) return value;
-  if (typeof value === "string" && value.trim()) return [value];
+
+  if (typeof value === "string" && value.trim()) {
+    return [value];
+  }
+
   return [];
 }
 
 function getText(value) {
   if (typeof value === "string") return value;
+
   if (typeof value === "number") return String(value);
 
   if (value && typeof value === "object") {
@@ -166,7 +191,11 @@ function getText(value) {
 
 function getFirstValue(object, keys, fallback = []) {
   for (const key of keys) {
-    if (object && object[key] !== undefined && object[key] !== null) {
+    if (
+      object &&
+      object[key] !== undefined &&
+      object[key] !== null
+    ) {
       return object[key];
     }
   }
@@ -178,37 +207,58 @@ function getFirstValue(object, keys, fallback = []) {
 
 function normalizeResult(response) {
   const root = response.result || response.data || response;
-  const analysis = root.analysis || root.requirementAnalysis || root;
+
+  const analysis =
+    root.analysis ||
+    root.requirementAnalysis ||
+    root;
 
   const confirmed = getArray(
-    getFirstValue(analysis, ["confirmed", "confirmedItems", "confirmed_requirements"])
+    getFirstValue(analysis, [
+      "confirmed",
+      "confirmedItems",
+      "confirmed_requirements"
+    ])
   );
 
   const unclear = getArray(
-    getFirstValue(analysis, ["unclear", "unclearItems", "unclear_requirements"])
+    getFirstValue(analysis, [
+      "unclear",
+      "unclearItems",
+      "unclear_requirements"
+    ])
   );
 
   const missing = getArray(
-    getFirstValue(analysis, ["missing", "missingItems", "missing_requirements"])
+    getFirstValue(analysis, [
+      "missing",
+      "missingItems",
+      "missing_requirements"
+    ])
   );
 
-  const briefValue = getFirstValue(
+  const brief = getFirstValue(
     root,
     ["brief", "projectBrief", "generatedBrief"],
     ""
   );
 
-  const questionValue = getFirstValue(
+  const questions = getFirstValue(
     root,
-    ["questions", "clientQuestions", "clarificationQuestions"]
+    ["questions", "clientQuestions", "clarificationQuestions"],
+    []
   );
 
-  const checklistValue = getFirstValue(
+  const checklist = getFirstValue(
     root,
-    ["checklist", "tasks", "actionItems"]
+    ["checklist", "tasks", "actionItems"],
+    []
   );
 
-  const total = confirmed.length + unclear.length + missing.length;
+  const total =
+    confirmed.length +
+    unclear.length +
+    missing.length;
 
   let score = Number(
     getFirstValue(root, ["clarityScore", "clarity_score"], NaN)
@@ -216,29 +266,36 @@ function normalizeResult(response) {
 
   if (!Number.isFinite(score)) {
     score = Number(
-      getFirstValue(analysis, ["clarityScore", "clarity_score"], NaN)
+      getFirstValue(
+        analysis,
+        ["clarityScore", "clarity_score"],
+        NaN
+      )
     );
   }
 
   if (!Number.isFinite(score) && total > 0) {
-    score = Math.round((confirmed.length / total) * 100);
+    score = Math.round(
+      (confirmed.length / total) * 100
+    );
   }
 
   return {
     confirmed,
     unclear,
     missing,
-    brief: getText(briefValue),
-    questions: getArray(questionValue),
-    checklist: getArray(checklistValue),
+    brief: getText(brief),
+    questions: getArray(questions),
+    checklist: getArray(checklist),
     score: Number.isFinite(score) ? score : null
   };
 }
 
-/* DISPLAY LIST */
+/* RENDER LIST */
 
 function renderList(elementId, items, emptyMessage) {
   const list = $(elementId);
+
   list.replaceChildren();
 
   if (!items.length) {
@@ -255,7 +312,7 @@ function renderList(elementId, items, emptyMessage) {
   });
 }
 
-/* ANALYZE REQUEST */
+/* API ANALYSIS */
 
 $("analyzeBtn").addEventListener("click", analyzeRequest);
 
@@ -265,34 +322,63 @@ async function analyzeRequest() {
   const status = $("analysisStatus");
 
   if (!request) {
-    status.textContent = "Please paste a client request first.";
+    status.textContent =
+      "Please paste a client request first.";
+
     status.classList.add("error");
     return;
   }
 
+  if (button.disabled) return;
+
   button.disabled = true;
   button.textContent = "Analyzing...";
+
   status.classList.remove("error");
-  status.textContent = "Sending request for analysis...";
+  status.textContent = "Connecting to BriefReady AI...";
 
   try {
+    console.log("API URL:", API_URL);
+    console.log("Sending request:", request);
+
     const response = await fetch(API_URL, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Accept": "application/json"
       },
       body: JSON.stringify({
         request: request
       })
     });
 
-    const result = await response.json();
+    const responseText = await response.text();
+
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error(
+        "Backend returned an invalid response. Check server.js."
+      );
+    }
 
     if (!response.ok) {
       throw new Error(
-        result.message || result.error || `Server error: ${response.status}`
+        result.message ||
+        result.error ||
+        `Server returned error ${response.status}`
       );
     }
+
+    if (result.success === false) {
+      throw new Error(
+        result.message || result.error || "Analysis failed."
+      );
+    }
+
+    console.log("API response:", result);
 
     const normalized = normalizeResult(result);
 
@@ -302,17 +388,23 @@ async function analyzeRequest() {
     renderResults(normalized);
     saveAnalysis(request, normalized);
 
-    status.textContent = "Analysis completed successfully.";
+    status.classList.remove("error");
+    status.textContent =
+      "Analysis completed successfully!";
+
     showPage("analysis");
 
   } catch (error) {
     console.error("Analysis error:", error);
 
-    status.textContent =
-      "Could not analyze the request. Check your backend and API connection. " +
-      error.message;
-
     status.classList.add("error");
+
+    if (error instanceof TypeError) {
+      status.textContent =
+        "Cannot connect to backend. Check your Render URL, server status and CORS settings.";
+    } else {
+      status.textContent = error.message;
+    }
 
   } finally {
     button.disabled = false;
@@ -325,9 +417,14 @@ async function analyzeRequest() {
 function renderResults(data) {
   $("originalRequest").textContent = latestRequest;
 
-  $("confirmedCount").textContent = data.confirmed.length;
-  $("unclearCount").textContent = data.unclear.length;
-  $("missingCount").textContent = data.missing.length;
+  $("confirmedCount").textContent =
+    data.confirmed.length;
+
+  $("unclearCount").textContent =
+    data.unclear.length;
+
+  $("missingCount").textContent =
+    data.missing.length;
 
   $("clarityScore").textContent =
     data.score === null ? "—" : `${data.score}%`;
@@ -367,33 +464,40 @@ function renderResults(data) {
 
 function renderChecklist(items) {
   const container = $("projectChecklist");
+
   container.replaceChildren();
 
   if (!items.length) {
     const message = document.createElement("p");
+
     message.className = "muted";
     message.textContent = "No checklist items returned.";
+
     container.appendChild(message);
     return;
   }
 
   items.forEach((item, index) => {
     const label = document.createElement("label");
+
     label.className = "checklist-item";
 
     const checkbox = document.createElement("input");
+
     checkbox.type = "checkbox";
     checkbox.id = `task-${index}`;
 
     const text = document.createElement("span");
+
     text.textContent = getText(item);
 
     label.append(checkbox, text);
+
     container.appendChild(label);
   });
 }
 
-/* SAVE LOCAL ACTIVITY */
+/* SAVE HISTORY */
 
 function saveAnalysis(request, result) {
   const item = {
@@ -403,7 +507,17 @@ function saveAnalysis(request, result) {
   };
 
   analysisHistory.unshift(item);
+
   analysisHistory = analysisHistory.slice(0, 10);
+
+  try {
+    localStorage.setItem(
+      "briefready_history",
+      JSON.stringify(analysisHistory)
+    );
+  } catch (error) {
+    console.error("Could not save history:", error);
+  }
 
   updateDashboard();
 }
@@ -411,10 +525,12 @@ function saveAnalysis(request, result) {
 /* DASHBOARD */
 
 function updateDashboard() {
-  $("totalAnalyses").textContent = analysisHistory.length;
+  $("totalAnalyses").textContent =
+    analysisHistory.length;
 
   const confirmedTotal = analysisHistory.reduce(
-    (sum, item) => sum + item.result.confirmed.length,
+    (sum, item) =>
+      sum + item.result.confirmed.length,
     0
   );
 
@@ -430,57 +546,75 @@ function updateDashboard() {
   $("totalQuestions").textContent = questionTotal;
 
   const recent = $("recentActivity");
+
   recent.replaceChildren();
 
   if (!analysisHistory.length) {
     const empty = document.createElement("div");
+
     empty.className = "empty-state";
 
     const icon = document.createElement("div");
+
     icon.className = "empty-icon";
     icon.textContent = "▤";
 
     const title = document.createElement("h3");
+
     title.textContent = "No projects yet";
 
     const message = document.createElement("p");
-    message.textContent = "Your analyzed requests will appear here.";
+
+    message.textContent =
+      "Your analyzed requests will appear here.";
 
     const button = document.createElement("button");
+
     button.className = "secondary-btn";
     button.textContent = "Start your first analysis";
-    button.addEventListener("click", () => showPage("analyze"));
+
+    button.addEventListener("click", () => {
+      showPage("analyze");
+    });
 
     empty.append(icon, title, message, button);
+
     recent.appendChild(empty);
+
     return;
   }
 
-  analysisHistory.forEach((item) => {
+  analysisHistory.forEach((item, index) => {
     const row = document.createElement("div");
+
     row.className = "activity-item";
 
     const details = document.createElement("div");
 
     const title = document.createElement("strong");
+
     title.textContent = item.request;
 
     const date = document.createElement("small");
+
     date.textContent = item.date;
 
     details.append(title, date);
 
     const openButton = document.createElement("button");
+
     openButton.textContent = "View results";
 
     openButton.addEventListener("click", () => {
       latestRequest = item.request;
       latestResult = item.result;
+
       renderResults(item.result);
       showPage("analysis");
     });
 
     row.append(details, openButton);
+
     recent.appendChild(row);
   });
 }
@@ -497,6 +631,7 @@ async function copyText(text, button) {
     await navigator.clipboard.writeText(text);
 
     const original = button.textContent;
+
     button.textContent = "Copied!";
 
     setTimeout(() => {
@@ -504,12 +639,19 @@ async function copyText(text, button) {
     }, 1500);
 
   } catch (error) {
-    alert("Copy failed. Please select and copy the text manually.");
+    console.error("Copy error:", error);
+
+    alert(
+      "Copy failed. Please select and copy manually."
+    );
   }
 }
 
 $("copyBriefBtn").addEventListener("click", () => {
-  copyText($("projectBrief").value, $("copyBriefBtn"));
+  copyText(
+    $("projectBrief").value,
+    $("copyBriefBtn")
+  );
 });
 
 $("copyQuestionsBtn").addEventListener("click", () => {
@@ -517,7 +659,10 @@ $("copyQuestionsBtn").addEventListener("click", () => {
     ? latestResult.questions.map(getText).join("\n")
     : "";
 
-  copyText(questions, $("copyQuestionsBtn"));
+  copyText(
+    questions,
+    $("copyQuestionsBtn")
+  );
 });
 
 /* EXPORT REPORT */
@@ -561,21 +706,26 @@ ${latestResult.score === null ? "Not provided" : latestResult.score + "%"}
   });
 
   const url = URL.createObjectURL(blob);
+
   const link = document.createElement("a");
 
   link.href = url;
   link.download = "BriefReady_Project_Report.txt";
 
   document.body.appendChild(link);
+
   link.click();
+
   link.remove();
 
   URL.revokeObjectURL(url);
 });
 
-/* RESTORE DEMO SESSION */
+/* RESTORE SESSION */
 
-const savedUser = localStorage.getItem("briefready_demo_user");
+const savedUser = localStorage.getItem(
+  "briefready_demo_user"
+);
 
 if (savedUser) {
   showApp(savedUser);
