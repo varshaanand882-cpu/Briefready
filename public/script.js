@@ -5,7 +5,7 @@
 
 // IMPORTANT:
 // Replace this with your actual Render backend URL.
-const API_URL = "https://YOUR-BACKEND-NAME.onrender.com/api/analyze";
+const API_URL = "/api/generate-brief";
 
 let currentUser = "";
 let latestResult = null;
@@ -206,88 +206,30 @@ function getFirstValue(object, keys, fallback = []) {
 /* NORMALIZE API RESPONSE */
 
 function normalizeResult(response) {
-  const root = response.result || response.data || response;
+  const data = response.brief || {};
 
-  const analysis =
-    root.analysis ||
-    root.requirementAnalysis ||
-    root;
+  const confirmed = getArray(data.confirmedInformation);
+  const unclear = getArray(data.unclearInformation);
+  const missing = getArray(data.missingInformation);
+  const questions = getArray(data.questionsForClient);
+  const checklist = getArray(data.projectChecklist);
 
-  const confirmed = getArray(
-    getFirstValue(analysis, [
-      "confirmed",
-      "confirmedItems",
-      "confirmed_requirements"
-    ])
-  );
+  const total = confirmed.length + unclear.length + missing.length;
 
-  const unclear = getArray(
-    getFirstValue(analysis, [
-      "unclear",
-      "unclearItems",
-      "unclear_requirements"
-    ])
-  );
-
-  const missing = getArray(
-    getFirstValue(analysis, [
-      "missing",
-      "missingItems",
-      "missing_requirements"
-    ])
-  );
-
-  const brief = getFirstValue(
-    root,
-    ["brief", "projectBrief", "generatedBrief"],
-    ""
-  );
-
-  const questions = getFirstValue(
-    root,
-    ["questions", "clientQuestions", "clarificationQuestions"],
-    []
-  );
-
-  const checklist = getFirstValue(
-    root,
-    ["checklist", "tasks", "actionItems"],
-    []
-  );
-
-  const total =
-    confirmed.length +
-    unclear.length +
-    missing.length;
-
-  let score = Number(
-    getFirstValue(root, ["clarityScore", "clarity_score"], NaN)
-  );
-
-  if (!Number.isFinite(score)) {
-    score = Number(
-      getFirstValue(
-        analysis,
-        ["clarityScore", "clarity_score"],
-        NaN
-      )
-    );
-  }
-
-  if (!Number.isFinite(score) && total > 0) {
-    score = Math.round(
-      (confirmed.length / total) * 100
-    );
-  }
+  const brief = [
+    "CONFIRMED", ...confirmed, "",
+    "UNCLEAR", ...unclear, "",
+    "MISSING", ...missing
+  ].join("\n");
 
   return {
     confirmed,
     unclear,
     missing,
-    brief: getText(brief),
-    questions: getArray(questions),
-    checklist: getArray(checklist),
-    score: Number.isFinite(score) ? score : null
+    brief,
+    questions,
+    checklist,
+    score: total ? Math.round((confirmed.length / total) * 100) : null
   };
 }
 
@@ -348,7 +290,7 @@ async function analyzeRequest() {
         "Accept": "application/json"
       },
       body: JSON.stringify({
-        request: request
+        clientRequest: request
       })
     });
 
